@@ -8,8 +8,10 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const { id, title, description, image_url, link, technologies, status_type } = body;
 
-  const stmt = db.prepare('UPDATE projects SET title = ?, description = ?, image_url = ?, link = ?, technologies = ?, status_type = ? WHERE id = ?');
-  stmt.run(title, description, image_url, link, technologies, status_type, id);
+  await db.execute({
+    sql: 'UPDATE projects SET title = ?, description = ?, image_url = ?, link = ?, technologies = ?, status_type = ? WHERE id = ?',
+    args: [title, description, image_url, link, technologies, status_type, id]
+  });
 
   return { success: true };
 });

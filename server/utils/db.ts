@@ -1,15 +1,33 @@
-import Database from 'better-sqlite3';
+import { createClient } from '@libsql/client';
 import { join } from 'path';
 
-let db: any = null;
+let client: any = null;
 
 export function useDb() {
-  if (!db) {
-    const dbPath = join(process.cwd(), 'portfolio.db');
-    db = new Database(dbPath);
+  if (!client) {
+    const config = useRuntimeConfig();
     
-    // Initialize tables
-    db.exec(`
+    // Check if we have Turso config, otherwise use local SQLite
+    const isTurso = config.tursoUrl && config.tursoToken;
+    
+    if (isTurso) {
+      // Production / Turso Cloud
+      client = createClient({
+        url: config.tursoUrl,
+        authToken: config.tursoToken,
+      });
+    } else {
+      // Local Development
+      const dbPath = join(process.cwd(), 'portfolio.db');
+      client = createClient({
+        url: `file:${dbPath}`,
+      });
+    }
+
+    // Initialize tables (async in LibSQL)
+    // Note: In Nitro server, we can't easily await top-level without blocking.
+    // We'll execute this and it will run on the first connection.
+    client.execute(`
       CREATE TABLE IF NOT EXISTS projects (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
@@ -22,25 +40,16 @@ export function useDb() {
       )
     `);
 
-    // Migration for existing tables
-    const tableInfo = db.prepare("PRAGMA table_info(projects)").all();
-    const columns = tableInfo.map((c: any) => c.name);
-    
-    if (!columns.includes('technologies')) {
-      db.exec("ALTER TABLE projects ADD COLUMN technologies TEXT;");
-    }
-    if (!columns.includes('status_type')) {
-      db.exec("ALTER TABLE projects ADD COLUMN status_type TEXT;");
-    }
-
-    // Add some dummy data if empty
-    const count = db.prepare('SELECT COUNT(*) as count FROM projects').get().count;
-    if (count === 0) {
-      const insert = db.prepare('INSERT INTO projects (title, description, image_url) VALUES (?, ?, ?)');
-      insert.run('Projet MMi 1', 'Un premier projet de création web réalisé en première année.', 'https://placehold.co/600x400/000000/FFFFFF?text=Project+1');
-      insert.run('Projet MMi 2', 'Optimisation et développement d\'une application web complexe.', 'https://placehold.co/600x400/000000/FFFFFF?text=Project+2');
-      insert.run('Projet MMi 3', 'Spécialisation en développement web et nouvelles technologies.', 'https://placehold.co/600x400/000000/FFFFFF?text=Project+3');
-    }
+    // Basic migration check
+    client.execute("PRAGMA table_info(projects)").then((res: any) => {
+      const columns = res.rows.map((r: any) => r.name);
+      if (!columns.includes('technologies')) {
+        client.execute("ALTER TABLE projects ADD COLUMN technologies TEXT;");
+      }
+      if (!columns.includes('status_type')) {
+        client.execute("ALTER TABLE projects ADD COLUMN status_type TEXT;");
+      }
+    });
   }
-  return db;
+  return client;
 }

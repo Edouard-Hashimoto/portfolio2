@@ -8,7 +8,10 @@ export default defineEventHandler(async (event) => {
   const { id } = getQuery(event);
 
   try {
-    db.prepare('DELETE FROM projects WHERE id = ?').run(id);
+    await db.execute({
+      sql: 'DELETE FROM projects WHERE id = ?',
+      args: [id]
+    });
     return { success: true };
   } catch (error) {
     throw createError({ statusCode: 500, statusMessage: 'Failed to delete project' });

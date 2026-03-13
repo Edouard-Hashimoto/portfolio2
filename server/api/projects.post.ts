@@ -8,8 +8,10 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const { title, description, image_url, link, technologies, status_type } = body;
 
-  const stmt = db.prepare('INSERT INTO projects (title, description, image_url, link, technologies, status_type) VALUES (?, ?, ?, ?, ?, ?)');
-  const result = stmt.run(title, description, image_url, link, technologies, status_type);
+  const result = await db.execute({
+    sql: 'INSERT INTO projects (title, description, image_url, link, technologies, status_type) VALUES (?, ?, ?, ?, ?, ?)',
+    args: [title, description, image_url, link, technologies, status_type]
+  });
 
-  return { id: result.lastInsertRowid };
+  return { id: Number(result.lastInsertRowid) };
 });

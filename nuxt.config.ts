@@ -6,6 +6,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     adminUsername: process.env.ADMIN_USERNAME,
     adminPassword: process.env.ADMIN_PASSWORD,
+    tursoUrl: process.env.TURSO_DB_URL,
+    tursoToken: process.env.TURSO_DB_TOKEN,
   },
   future: {
     compatibilityVersion: 4,
