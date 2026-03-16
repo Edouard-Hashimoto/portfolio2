@@ -1,11 +1,11 @@
 <template>
-  <header class="fixed top-0 left-0 w-full z-50 p-6 flex justify-between items-center bg-vn-black/80 backdrop-blur-md border-b border-white/5">
-    <div class="h-8 md:h-10">
+  <header class="fixed top-0 left-0 w-full z-50 p-4 md:p-6 flex justify-between items-center bg-vn-black/80 backdrop-blur-md border-b border-white/5">
+    <div class="h-6 md:h-10">
       <NuxtLink to="/" class="hover:opacity-80 transition-opacity h-full block">
         <img src="/assets/img/logoEH.webp" alt="Edouard Hashimoto Logo" class="h-full w-auto object-contain brightness-0 invert" />
       </NuxtLink>
     </div>
-    <nav class="space-x-8 uppercase tracking-[0.3em] text-[10px] font-bold">
+    <nav class="flex gap-4 md:gap-8 uppercase tracking-[0.15em] md:tracking-[0.3em] text-[9px] md:text-[10px] font-bold">
       <NuxtLink to="/" class="nav-link">Accueil</NuxtLink>
       <NuxtLink to="/projets" class="nav-link">Projets</NuxtLink>
       <NuxtLink to="/contact" class="nav-link">Contact</NuxtLink>

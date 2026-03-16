@@ -12,7 +12,7 @@ const hoverIndex = ref(null)
   <div class="relative bg-vn-black min-h-screen">
     <!-- Hero Section -->
     <main class="flex-grow flex flex-col pt-20">
-      <section class="relative h-[90vh] flex items-center px-10 md:px-24 overflow-hidden">
+      <section class="relative min-h-[90vh] py-24 md:py-0 flex items-center px-6 sm:px-10 md:px-24 overflow-hidden">
         
         <!-- SVG BACKGROUND (Inspired by the image) -->
         <div class="absolute inset-0 z-0 select-none overflow-hidden">
@@ -66,21 +66,21 @@ const hoverIndex = ref(null)
 
         <!-- Content -->
         <div class="relative z-20 max-w-4xl w-full">
-          <div class="mb-6 text-vn-red font-mono tracking-[0.3em] text-xs animate-pulse flex items-center gap-2">
-            <span class="w-2 h-2 bg-vn-red rounded-full"></span>
+          <div class="mb-4 md:mb-6 text-vn-red font-mono tracking-[0.1em] md:tracking-[0.3em] text-[9px] md:text-xs animate-pulse flex items-center gap-2 flex-wrap">
+            <span class="w-1.5 h-1.5 md:w-2 md:h-2 bg-vn-red rounded-full flex-shrink-0"></span>
             [ CONNECTION_STABLE // SYSTEM_READY ]
           </div>
           
-          <h1 class="text-6xl md:text-9xl font-display italic leading-none mb-4 uppercase tracking-tighter">
+          <h1 class="text-5xl sm:text-7xl md:text-9xl font-display italic leading-none mb-4 uppercase tracking-tighter">
             <span class="block text-vn-white">EDOUARD</span>
             <span class="block text-vn-red translate-x-4 md:translate-x-12">HASHIMOTO</span>
           </h1>
           
-          <h2 class="text-xl md:text-2xl font-light tracking-[0.5em] text-vn-white/40 mb-12 uppercase">
+          <h2 class="text-sm sm:text-lg md:text-2xl font-light tracking-[0.2em] md:tracking-[0.5em] text-vn-white/40 mb-8 md:mb-12 uppercase">
             {{ role }}
           </h2>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start mt-8 md:mt-0">
             <!-- Dialogue Style Box -->
             <div class="vn-box group">
               <div class="absolute -top-3 left-4 bg-vn-red text-[10px] px-2 py-0.5 font-bold tracking-[0.2em] text-white">
@@ -95,13 +95,13 @@ const hoverIndex = ref(null)
             </div>
 
             <div class="flex flex-col gap-6 pt-4">
-              <p class="text-sm font-light tracking-widest text-vn-white/30 uppercase leading-loose">
+              <p class="text-[11px] md:text-sm font-light tracking-[0.15em] md:tracking-widest text-vn-white/30 uppercase leading-loose">
                 Spécialisation en développement web.<br>
                 Exploration constante des technologies.<br>
                 Optimisation & Performance.
               </p>
               <div>
-                <a href="#projets" class="group relative inline-block px-12 py-5 overflow-hidden border border-vn-white/10">
+                <a href="#projets" class="group relative inline-block px-8 md:px-12 py-4 md:py-5 overflow-hidden border border-vn-white/10 text-center w-full sm:w-auto">
                   <span class="absolute inset-0 w-0 bg-vn-red/80 transition-all duration-500 ease-out group-hover:w-full"></span>
                   <span class="relative text-xs tracking-[0.5em] group-hover:text-white transition-colors uppercase font-bold">
                     Accéder aux projets
@@ -113,20 +113,20 @@ const hoverIndex = ref(null)
         </div>
 
         <!-- Scroll Indicator -->
-        <div class="absolute bottom-10 left-12 flex flex-col items-center gap-4 opacity-20 hover:opacity-100 transition-opacity">
+        <div class="absolute bottom-10 left-6 md:left-12 hidden sm:flex flex-col items-center gap-4 opacity-20 hover:opacity-100 transition-opacity">
           <span class="[writing-mode:vertical-lr] text-[10px] tracking-[0.5em] uppercase">Scroll</span>
           <div class="w-[1px] h-12 bg-gradient-to-b from-vn-white to-transparent"></div>
         </div>
       </section>
 
       <!-- Projects Section -->
-      <section id="projets" class="py-40 px-10 md:px-24 bg-vn-black relative z-10 border-t border-vn-red/10">
-        <div class="mb-24 flex items-end justify-between border-b border-vn-white/5 pb-8">
+      <section id="projets" class="py-24 md:py-40 px-6 sm:px-10 md:px-24 bg-vn-black relative z-10 border-t border-vn-red/10">
+        <div class="mb-16 md:mb-24 flex items-end justify-between border-b border-vn-white/5 pb-8">
           <div>
-            <h2 class="text-5xl font-display italic uppercase tracking-tighter mb-2 text-vn-white">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-display italic uppercase tracking-tighter mb-2 text-vn-white">
               Archives <span class="text-vn-red">//</span> Projets
             </h2>
-            <p class="text-xs tracking-[0.3em] font-light text-vn-white/30 uppercase italic">Selection de travaux récents</p>
+            <p class="text-[9px] md:text-xs tracking-[0.1em] md:tracking-[0.3em] font-light text-vn-white/30 uppercase italic">Selection de travaux récents</p>
           </div>
           <div class="text-7xl font-display italic text-vn-white/5 select-none hidden md:block">
             PROJECTS_03
@@ -168,8 +168,8 @@ const hoverIndex = ref(null)
         </div>
 
         <!-- See More Button -->
-        <div class="mt-20 flex justify-center">
-          <NuxtLink to="/projets" class="group relative px-16 py-5 border border-vn-white/10 overflow-hidden">
+        <div class="mt-16 md:mt-20 flex justify-center">
+          <NuxtLink to="/projets" class="group relative px-8 md:px-16 py-4 md:py-5 border border-vn-white/10 overflow-hidden text-center w-full sm:w-auto">
             <span class="absolute inset-0 w-0 bg-vn-white/80 transition-all duration-500 group-hover:w-full"></span>
             <span class="relative text-[10px] tracking-[0.6em] font-bold uppercase text-vn-white group-hover:text-black transition-colors">Explorer l'archive complète</span>
           </NuxtLink>

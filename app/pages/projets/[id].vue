@@ -10,7 +10,7 @@ const currentProject = computed(() => {
 </script>
 
 <template>
-  <div class="relative bg-vn-black min-h-screen pt-32 pb-40">
+  <div class="relative bg-vn-black min-h-screen pt-24 md:pt-32 pb-24 md:pb-40">
     <!-- SVG BACKGROUND -->
     <div class="fixed inset-0 z-0 select-none overflow-hidden opacity-30 pointer-events-none">
       <svg width="100%" height="100%" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -29,7 +29,7 @@ const currentProject = computed(() => {
       </svg>
     </div>
 
-    <main v-if="currentProject" class="relative z-10 px-10 md:px-24 max-w-7xl mx-auto">
+    <main v-if="currentProject" class="relative z-10 px-6 sm:px-10 md:px-24 max-w-7xl mx-auto">
       <!-- Breadcrumbs / Status -->
       <div class="mb-12 flex items-center gap-4 text-[10px] font-mono tracking-[0.3em] text-vn-white/30 uppercase">
         <NuxtLink to="/projets" class="hover:text-vn-red transition-colors cursor-pointer">Archives</NuxtLink>
@@ -40,13 +40,13 @@ const currentProject = computed(() => {
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
         <!-- Project Info -->
         <div class="lg:col-span-12">
-          <h1 class="text-7xl md:text-9xl font-display italic uppercase tracking-tighter text-vn-white leading-none mb-8">
+          <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-9xl font-display italic uppercase tracking-tighter text-vn-white leading-none mb-8 break-words">
             {{ currentProject.title }}
           </h1>
         </div>
 
         <!-- Content Split -->
-        <div class="lg:col-span-5 flex flex-col gap-12">
+        <div class="lg:col-span-5 flex flex-col gap-12 order-2 lg:order-1">
           <div class="vn-box">
              <div class="absolute -top-3 left-4 bg-vn-red text-[10px] px-2 py-0.5 font-bold tracking-[0.2em] text-white uppercase">
                 Description
@@ -72,8 +72,8 @@ const currentProject = computed(() => {
               </div>
             </div>
 
-            <div class="pt-8">
-              <a v-if="currentProject.link" :href="currentProject.link" target="_blank" class="group relative inline-block px-16 py-6 border border-vn-red/30 overflow-hidden text-center w-full md:w-auto">
+            <div class="pt-8 w-full">
+              <a v-if="currentProject.link" :href="currentProject.link" target="_blank" class="group relative inline-block px-8 md:px-16 py-4 md:py-6 border border-vn-red/30 overflow-hidden text-center w-full sm:w-auto">
                 <span class="absolute inset-0 w-0 bg-vn-red transition-all duration-500 ease-out group-hover:w-full"></span>
                 <span class="relative text-[11px] tracking-[0.5em] group-hover:text-white transition-colors uppercase font-bold">
                   Lancer l'application →
@@ -87,7 +87,7 @@ const currentProject = computed(() => {
         </div>
 
         <!-- Cover Image -->
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7 order-1 lg:order-2">
           <div class="relative group">
             <div class="absolute -inset-4 bg-vn-red/5 blur-2xl group-hover:bg-vn-red/10 transition-all duration-1000"></div>
             <div class="relative aspect-video overflow-hidden border border-white/10 bg-zinc-950 shadow-2xl">
@@ -104,7 +104,7 @@ const currentProject = computed(() => {
       </div>
 
       <!-- Footer navigation -->
-      <div class="mt-32 pt-20 border-t border-white/5 flex justify-between items-center text-[10px] tracking-[0.4em] text-vn-white/20 uppercase font-bold">
+      <div class="mt-20 md:mt-32 pt-12 md:pt-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] tracking-[0.2em] md:tracking-[0.4em] text-vn-white/20 uppercase font-bold text-center md:text-left">
         <NuxtLink to="/projets" class="hover:text-vn-white transition-all cursor-pointer">← Retour aux archives</NuxtLink>
         <span class="animate-pulse">Hashimoto_System_Core_v4.4.2</span>
       </div>
@@ -122,7 +122,7 @@ const currentProject = computed(() => {
 .vn-box {
   background: linear-gradient(135deg, rgba(15,15,15,0.95) 0%, rgba(5,5,5,0.98) 100%);
   border: 1px solid rgba(245, 245, 245, 0.05);
-  @apply p-8 relative;
+  @apply p-6 md:p-8 relative;
 }
 
 @keyframes scan {

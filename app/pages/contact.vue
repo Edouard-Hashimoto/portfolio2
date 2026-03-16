@@ -4,7 +4,7 @@ const phone = "0642559667"
 </script>
 
 <template>
-  <div class="relative bg-vn-black min-h-screen pt-32 pb-40">
+  <div class="relative bg-vn-black min-h-screen pt-28 md:pt-32 pb-24 md:pb-40">
     <!-- SVG BACKGROUND -->
     <div class="fixed inset-0 z-0 select-none overflow-hidden opacity-30 pointer-events-none">
       <svg width="100%" height="100%" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -22,13 +22,13 @@ const phone = "0642559667"
       </svg>
     </div>
 
-    <main class="relative z-10 px-10 md:px-24 max-w-7xl mx-auto">
-      <div class="mb-24 flex flex-col md:flex-row items-baseline justify-between gap-6 border-b border-vn-white/10 pb-12">
+    <main class="relative z-10 px-6 sm:px-10 md:px-24 max-w-7xl mx-auto">
+      <div class="mb-16 md:mb-24 flex flex-col md:flex-row items-baseline justify-between gap-6 border-b border-vn-white/10 pb-8 md:pb-12">
         <div>
           <div class="text-vn-red font-mono tracking-[0.4em] text-[10px] uppercase mb-4 animate-pulse">
             [ COMMS_CHANNEL // ESTABLISHED ]
           </div>
-          <h1 class="text-6xl md:text-8xl font-display italic uppercase tracking-tighter text-vn-white leading-none">
+          <h1 class="text-5xl sm:text-6xl md:text-8xl font-display italic uppercase tracking-tighter text-vn-white leading-none">
             CONTACT <span class="text-vn-red">//</span> <span class="text-vn-white opacity-40">ME</span>
           </h1>
         </div>
@@ -57,7 +57,7 @@ const phone = "0642559667"
              <div class="absolute -top-3 left-6 bg-vn-red text-[10px] px-3 py-1 font-bold tracking-[0.2em] text-white uppercase">
                 Email
               </div>
-              <a :href="`mailto:${email}`" class="text-2xl md:text-3xl font-display italic tracking-wider text-vn-white group-hover:text-vn-red transition-colors block py-2">
+              <a :href="`mailto:${email}`" class="text-xl sm:text-2xl md:text-3xl font-display italic tracking-wider text-vn-white group-hover:text-vn-red transition-colors block py-2 break-all">
                 {{ email }}
               </a>
           </div>
@@ -66,7 +66,7 @@ const phone = "0642559667"
              <div class="absolute -top-3 left-6 bg-vn-red text-[10px] px-3 py-1 font-bold tracking-[0.2em] text-white uppercase">
                 Téléphone
               </div>
-              <a :href="`tel:${phone}`" class="text-3xl md:text-4xl font-display italic tracking-wider text-vn-white group-hover:text-vn-red transition-colors block py-2">
+              <a :href="`tel:${phone}`" class="text-2xl sm:text-3xl md:text-4xl font-display italic tracking-wider text-vn-white group-hover:text-vn-red transition-colors block py-2 break-all">
                 {{ phone }}
               </a>
           </div>
@@ -87,6 +87,6 @@ const phone = "0642559667"
 .vn-box {
   background: linear-gradient(135deg, rgba(15,15,15,0.95) 0%, rgba(5,5,5,0.98) 100%);
   border: 1px solid rgba(245, 245, 245, 0.05);
-  @apply p-10 relative backdrop-blur-md;
+  @apply p-6 md:p-10 relative backdrop-blur-md;
 }
 </style>

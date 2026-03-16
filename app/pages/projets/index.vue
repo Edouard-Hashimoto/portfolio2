@@ -5,7 +5,7 @@ const hoverIndex = ref(null)
 </script>
 
 <template>
-  <div class="relative bg-vn-black min-h-screen pt-32 pb-40">
+  <div class="relative bg-vn-black min-h-screen pt-24 md:pt-32 pb-24 md:pb-40">
     <!-- SVG BACKGROUND -->
     <div class="fixed inset-0 z-0 select-none overflow-hidden opacity-40 pointer-events-none">
       <svg width="100%" height="100%" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -33,13 +33,13 @@ const hoverIndex = ref(null)
     </div>
 
     <!-- Main Content -->
-    <main class="relative z-10 px-10 md:px-24 max-w-7xl mx-auto">
-      <div class="mb-24 flex flex-col md:flex-row items-baseline justify-between gap-6 border-b border-vn-white/10 pb-12">
+    <main class="relative z-10 px-6 sm:px-10 md:px-24 max-w-7xl mx-auto">
+      <div class="mb-16 md:mb-24 flex flex-col md:flex-row items-baseline justify-between gap-6 border-b border-vn-white/10 pb-8 md:pb-12">
         <div>
           <div class="text-vn-red font-mono tracking-[0.4em] text-[10px] uppercase mb-4 animate-pulse">
             [ DIRECTORY_ACCESS // GRANTED ]
           </div>
-          <h1 class="text-6xl md:text-8xl font-display italic uppercase tracking-tighter text-vn-white leading-none">
+          <h1 class="text-5xl sm:text-6xl md:text-8xl font-display italic uppercase tracking-tighter text-vn-white leading-none">
             ARCHIVES <span class="text-vn-red">//</span> <span class="text-vn-white opacity-40">003</span>
           </h1>
         </div>
@@ -93,8 +93,8 @@ const hoverIndex = ref(null)
       </div>
       
       <!-- Quick Navigation -->
-      <div class="mt-32 pt-20 border-t border-white/5 flex justify-center">
-         <NuxtLink to="/" class="group relative px-16 py-5 border border-vn-white/10 overflow-hidden">
+      <div class="mt-20 md:mt-32 pt-12 md:pt-20 border-t border-white/5 flex justify-center">
+         <NuxtLink to="/" class="group relative px-8 md:px-16 py-4 md:py-5 border border-vn-white/10 overflow-hidden text-center w-full sm:w-auto">
             <span class="absolute inset-0 w-0 bg-vn-white/80 transition-all duration-500 group-hover:w-full"></span>
             <span class="relative text-[10px] tracking-[0.6em] font-bold uppercase text-vn-white group-hover:text-black transition-colors">Retour au HUB principal</span>
          </NuxtLink>
